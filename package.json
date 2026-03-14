@@ -1,0 +1,23 @@
+{
+  "name": "internships-rond-0-tasks",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "apps/api",
+    "apps/web"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c blue,green \"npm run dev --workspace @rond/api\" \"npm run dev --workspace @rond/web\"",
+    "build": "npm run build --workspace @rond/api && npm run build --workspace @rond/web",
+    "db:up": "docker compose up -d db",
+    "db:down": "docker compose down",
+    "db:logs": "docker compose logs -f db",
+    "db:generate": "npm run prisma:generate --workspace @rond/api",
+    "db:migrate": "npm run prisma:migrate --workspace @rond/api",
+    "db:push": "npm run prisma:push --workspace @rond/api",
+    "db:seed": "npm run prisma:seed --workspace @rond/api"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

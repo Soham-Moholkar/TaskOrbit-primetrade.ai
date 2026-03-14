@@ -1,0 +1,251 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f4f4;
+  color: #222;
+}
+
+a {
+  color: #0b57d0;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  padding: 10px 14px;
+  border: 1px solid #bbb;
+  background: #fff;
+  cursor: pointer;
+}
+
+button:disabled,
+input:disabled,
+select:disabled,
+textarea:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #bbb;
+  background: #fff;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #d0d0d0;
+  padding: 16px;
+}
+
+.workspace h2,
+.workspace h3,
+.workspace h4 {
+  margin: 0 0 8px;
+}
+
+.card p {
+  margin: 0;
+  line-height: 1.4;
+}
+
+.workspace {
+  min-height: 100vh;
+  padding: 24px;
+}
+
+.workspace-header,
+.session-card,
+.filter-card,
+.card-heading,
+.task-topline,
+.task-actions,
+.admin-row,
+.auth-switch {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.workspace > * + * {
+  margin-top: 16px;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  font-size: 12px;
+  color: #666;
+  text-transform: uppercase;
+}
+
+.ghost-link,
+.ghost-button,
+.secondary-button,
+.primary-button {
+  text-decoration: none;
+}
+
+.primary-button {
+  background: #0b57d0;
+  border-color: #0b57d0;
+  color: #fff;
+}
+
+.danger-button {
+  color: #b00020;
+}
+
+.notice {
+  padding: 12px 14px;
+  border: 1px solid #d0d0d0;
+  background: #fff;
+}
+
+.notice-success {
+  border-left: 4px solid #2e7d32;
+}
+
+.notice-error {
+  border-left: 4px solid #c62828;
+}
+
+.loader-card {
+  min-height: 120px;
+  display: flex;
+  align-items: center;
+}
+
+.filter-group,
+.inline-fields {
+  display: grid;
+  gap: 12px;
+}
+
+.filter-group,
+.inline-fields {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.content-grid {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 16px;
+}
+
+.stacked-form {
+  display: grid;
+  gap: 12px;
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+}
+
+.pill,
+.status-chip {
+  padding: 4px 8px;
+  border: 1px solid #d0d0d0;
+  background: #f9f9f9;
+  font-size: 12px;
+}
+
+.task-list,
+.admin-table {
+  display: grid;
+  gap: 12px;
+}
+
+.task-card {
+  border: 1px solid #d0d0d0;
+  padding: 12px;
+  background: #fafafa;
+}
+
+.task-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+  font-size: 13px;
+  color: #555;
+}
+
+.admin-row {
+  padding: 10px 0;
+  border-bottom: 1px solid #e2e2e2;
+}
+
+.admin-head {
+  font-weight: bold;
+  font-size: 13px;
+}
+
+.auth-card {
+  max-width: 460px;
+}
+
+.auth-switch {
+  margin-bottom: 12px;
+}
+
+.auth-switch button {
+  flex: 1;
+}
+
+.switch-active {
+  background: #0b57d0;
+  border-color: #0b57d0;
+  color: #fff;
+}
+
+.hint,
+.empty-state,
+.task-date {
+  font-size: 13px;
+  color: #666;
+}
+
+@media (max-width: 900px) {
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .workspace {
+    padding: 16px;
+  }
+
+  .workspace-header,
+  .session-card,
+  .filter-card,
+  .card-heading,
+  .admin-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .filter-group,
+  .inline-fields {
+    grid-template-columns: 1fr;
+  }
+}
